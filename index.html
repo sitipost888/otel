@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>МСС — Смыслы и сайт для отеля | Гость выбирает состояние, а не площадь номера</title>
+    <meta name="description" content="Студия МСС находит ДНК отеля и упаковывает в сайт, в который гость влюбляется. Смыслы, манифест, ценности. От 60 000 ₽. Юлия: +7 923 570-33-35">
+    <meta name="keywords" content="сайт для отеля, лендинг отель, смыслы для отеля, манифест отеля, продающий сайт отель, ДНК бренда отель, сайт со смыслом отель, маркетинговый сайт отель, премиум отель сайт">
+    <meta property="og:title" content="МСС — Смыслы и сайт для отеля">
+    <meta property="og:description" content="Находим ДНК отеля и упаковываем в сайт, в который гость влюбляется. От 60 000 ₽.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #faf8f6;
+            --bg2: #f3efeb;
+            --accent: #8b6914;
+            --accent-light: #a67c1e;
+            --accent-dim: rgba(139, 105, 20, 0.08);
+            --accent-border: rgba(139, 105, 20, 0.2);
+            --text: #2c2620;
+            --heading: #1a1612;
+            --muted: #7a7268;
+            --border: rgba(0, 0, 0, 0.06);
+            --card: #ffffff;
+            --nav-bg: rgba(250, 248, 246, 0.94);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Golos Text', sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: var(--nav-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--accent);
+            letter-spacing: 0.05em;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--text);
+        }
+
+        nav a.cta-nav {
+            background: var(--accent);
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 8rem 2rem 5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.7rem;
+            letter-spacing: 0.22em;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .hero-eyebrow::before {
+            content: '';
+            width: 1.5rem;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        h1 {
+            font-weight: 600;
+            font-size: clamp(2.2rem, 5.5vw, 4rem);
+            line-height: 1.08;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+            color: var(--heading);
+        }
+
+        h1 em {
+            font-style: normal;
+            color: var(--accent);
+        }
+
+        .hero-sub {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--muted);
+            max-width: 580px;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent);
+            color: #fff;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 0.9rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-light);
+        }
+
+        .hero-proof {
+            margin-top: 3rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .proof-num {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .proof-label {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-top: 0.2rem;
+        }
+
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 1.5rem;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        h2 {
+            font-weight: 600;
+            font-size: clamp(1.7rem, 3.8vw, 2.6rem);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            color: var(--heading);
+        }
+
+        h2 em {
+            font-style: normal;
+            color: var(--accent);
+        }
+
+        .section-desc {
+            color: var(--muted);
+            max-width: 560px;
+            margin-bottom: 3rem;
+        }
+
+        .top-quote {
+            background: var(--bg2);
+            text-align: center;
+            padding: 4rem 2rem;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 600;
+            color: var(--heading);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .top-quote em {
+            font-style: normal;
+            color: var(--accent);
+        }
+
+        .problem-section {
+            background: var(--bg2);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .problem-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1.6rem;
+        }
+
+        .problem-card h3 {
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+            color: var(--heading);
+        }
+
+        .problem-card p {
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        .meaning-section {
+            background: var(--bg);
+        }
+
+        .meaning-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .meaning-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+        }
+
+        .meaning-card h3 {
+            color: var(--accent);
+            font-size: 1rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .meaning-card p {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .example-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-top: 2.5rem;
+        }
+
+        .example-box h3 {
+            color: var(--accent);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        .example-compare {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .example-col {
+            padding: 1.2rem;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        .example-col.bad {
+            background: rgba(196, 77, 77, 0.04);
+            border: 1px solid rgba(196, 77, 77, 0.15);
+        }
+
+        .example-col.good {
+            background: var(--accent-dim);
+            border: 1px solid var(--accent-border);
+        }
+
+        .example-col h4 {
+            font-size: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .example-col.bad h4 {
+            color: #c44d4d;
+        }
+
+        .example-col.good h4 {
+            color: var(--accent);
+        }
+
+        .process-section {
+            background: var(--bg2);
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .step-num {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--accent-dim);
+            margin-bottom: 0.5rem;
+        }
+
+        .step-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--accent);
+            margin-bottom: 0.3rem;
+        }
+
+        .step-desc {
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        .pricing-section {
+            background: var(--bg);
+        }
+
+        .pricing-card {
+            max-width: 500px;
+            margin: 3rem auto 0;
+            background: var(--card);
+            border: 1px solid var(--accent-border);
+            border-radius: 10px;
+            padding: 2.5rem;
+            text-align: center;
+        }
+
+        .pricing-name {
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-price {
+            font-size: 3rem;
+            font-weight: 600;
+            color: var(--heading);
+        }
+
+        .pricing-list {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .pricing-list li {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .pricing-list li::before {
+            content: '✦';
+            color: var(--accent);
+            margin-right: 0.5rem;
+            font-size: 0.7rem;
+        }
+
+        .founder-section {
+            background: var(--bg2);
+        }
+
+        .founder-layout {
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+            margin-top: 2rem;
+        }
+
+        .founder-photo {
+            width: 140px;
+            height: 170px;
+            border-radius: 8px;
+            border: 1px solid var(--accent-border);
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #e8e2da;
+        }
+
+        .founder-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .founder-text h3 {
+            font-size: 1.2rem;
+            color: var(--heading);
+            margin-bottom: 0.3rem;
+        }
+
+        .founder-role {
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .founder-text p {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 0.8rem;
+        }
+
+        .faq-section {
+            background: var(--bg);
+        }
+
+        .faq-list {
+            max-width: 700px;
+            margin-top: 2rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .faq-q {
+            width: 100%;
+            background: var(--card);
+            border: none;
+            padding: 1.2rem 1.5rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--heading);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .faq-a {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s;
+            background: var(--card);
+        }
+
+        .faq-a.open {
+            max-height: 300px;
+        }
+
+        .faq-a-inner {
+            padding: 1rem 1.5rem;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .contact-section {
+            background: var(--bg2);
+            text-align: center;
+        }
+
+        .contact-box {
+            max-width: 500px;
+            margin: 2rem auto;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 2.5rem;
+        }
+
+        .contact-line {
+            margin: 0.8rem 0;
+            font-size: 0.95rem;
+        }
+
+        .contact-line a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.8rem;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+        }
+
+        footer .brand {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .sticky-cta {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem;
+            background: rgba(250, 248, 246, 0.95);
+            border-top: 1px solid var(--border);
+            z-index: 200;
+            text-align: center;
+        }
+
+        .sticky-cta a {
+            background: var(--accent);
+            color: #fff;
+            padding: 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            display: block;
+        }
+
+        @media (max-width: 700px) {
+            .example-compare,
+            .founder-layout {
+                grid-template-columns: 1fr;
+                flex-direction: column;
+            }
+            .sticky-cta {
+                display: block;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            nav {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">МСС<span>·студия</span></a>
+        <a href="#contact" class="cta-nav">Обсудить отель →</a>
+    </nav>
+
+    <!-- HERO -->
+    <section style="padding:0;">
+        <div class="hero">
+            <div class="hero-eyebrow">Смыслы для премиальных отелей</div>
+            <h1>Гость выбирает<br>не площадь номера.<br>Он выбирает <em>состояние</em>,<br>в котором проснётся.</h1>
+            <p class="hero-sub">Нахожу ДНК вашего отеля, создаю манифест и ценности, упаковываю в сайт, который передаёт атмосферу. Гость чувствует это — и бронирует без сравнения цен.</p>
+            <a href="#contact" class="btn-primary">Найти смыслы отеля →</a>
+            <div class="hero-proof">
+                <div><span class="proof-num">ДНК</span><span class="proof-label">отеля</span></div>
+                <div><span class="proof-num">Манифест</span><span class="proof-label">и ценности</span></div>
+                <div><span class="proof-num">Сайт</span><span class="proof-label">с атмосферой</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ЦИТАТА -->
+    <div class="top-quote">
+        Отель — это не кровать и завтрак.<br>Это <em>тишина, которой не хватало</em>.
+    </div>
+
+    <!-- ПРОБЛЕМА -->
+    <section class="problem-section" id="problem">
+        <div class="container">
+            <div class="section-label">Проблема</div>
+            <h2>Почему сайт отеля<br><em>не приносит броней</em></h2>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <h3>🏨 Все отели выглядят одинаково</h3>
+                    <p>«Уютные номера», «шведский стол», «бассейн». Уберите логотип — не отличите пятизвёздочный от трёхзвёздочного.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>💸 Гость сравнивает цену</h3>
+                    <p>Сайт не передаёт атмосферу — гость не чувствует разницы. Единственный критерий — цена. Вы теряете тех, кто готов платить.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>🌫️ Сайт не передаёт ощущений</h3>
+                    <p>Тишина, запах, свет — за этим едет гость. Сайт рассказывает про wi-fi и кондиционер. Гость не чувствует отдых.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- СМЫСЛЫ -->
+    <section class="meaning-section" id="meaning">
+        <div class="container">
+            <div class="section-label">Решение</div>
+            <h2>Смыслы, которые <em>создают</em><br>желание вернуться</h2>
+            <div class="meaning-grid">
+                <div class="meaning-card">
+                    <h3>🧬 ДНК отеля</h3>
+                    <p>Не «отель на первой линии», а «вы просыпаетесь — и первое, что слышите, это море». Нахожу суть вашего места.</p>
+                </div>
+                <div class="meaning-card">
+                    <h3>📜 Манифест</h3>
+                    <p>Документ, который отвечает: «Какое состояние мы обещаем гостю?» На его основе — сайт, приветствия, скрипты ресепшена.</p>
+                </div>
+                <div class="meaning-card">
+                    <h3>🤍 Ценности</h3>
+                    <p>Не «индивидуальный подход», а «помним, какую подушку любит гость, и готовим её к его приезду».</p>
+                </div>
+            </div>
+            <div class="example-box">
+                <h3>Пример: как смыслы меняют текст об отеле</h3>
+                <div class="example-compare">
+                    <div class="example-col bad">
+                        <h4>❌ Обычный сайт</h4>
+                        <p>«Отель на первой береговой линии. Просторные номера, шведский стол, бассейн, wi-fi. Забронируйте!»</p>
+                    </div>
+                    <div class="example-col good">
+                        <h4>✅ После МСС</h4>
+                        <p>«Здесь нет суеты. Только шум волн и свет, в котором хочется замереть. Мы не обещаем "идеальный отдых". Мы обещаем утро, которое вы запомните на год вперёд».</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПРОЦЕСС -->
+    <section class="process-section">
+        <div class="container">
+            <div class="section-label">Как работаем</div>
+            <h2>4 этапа <em>от сути к сайту</em></h2>
+            <div class="process-steps">
+                <div><div class="step-num">1</div><div class="step-title">Погружение</div><p class="step-desc">Интервью. Ищем суть отеля.</p></div>
+                <div><div class="step-num">2</div><div class="step-title">Смыслы и манифест</div><p class="step-desc">Формулируем ДНК, ценности.</p></div>
+                <div><div class="step-num">3</div><div class="step-title">Тексты и дизайн</div><p class="step-desc">Пишу блоки, создаю атмосферу.</p></div>
+                <div><div class="step-num">4</div><div class="step-title">Сайт</div><p class="step-desc">Верстаю, запускаю. Продаёт 24/7.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ЦЕНА -->
+    <section class="pricing-section" id="pricing">
+        <div class="container">
+            <div class="section-label">Стоимость</div>
+            <h2 style="text-align:center;">Смыслы + Сайт</h2>
+            <div class="pricing-card">
+                <div class="pricing-name">Для отелей и глэмпингов</div>
+                <div class="pricing-price">60 000 ₽</div>
+                <ul class="pricing-list">
+                    <li>Глубинный поиск ДНК отеля</li>
+                    <li>Манифест бренда (документ)</li>
+                    <li>Ценности (3–5 живых принципов)</li>
+                    <li>Продающий лендинг на основе смыслов</li>
+                    <li>Тексты, передающие атмосферу</li>
+                    <li>Дизайн в luxury-эстетике</li>
+                    <li>Адаптация под все устройства</li>
+                    <li>Базовая SEO-оптимизация</li>
+                    <li>Правки до утверждения</li>
+                </ul>
+                <a href="#contact" class="btn-primary">Обсудить →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ОСНОВАТЕЛЬ -->
+    <section class="founder-section">
+        <div class="container">
+            <div class="section-label">Основатель</div>
+            <div class="founder-layout">
+                <div class="founder-photo">
+                    <img src="https://i.ibb.co/Fbh3Dcb8/IMG-0698.jpg" alt="Юлия">
+                </div>
+                <div class="founder-text">
+                    <h3>Юлия</h3>
+                    <p class="founder-role">Основатель МСС</p>
+                    <p>Я не веб-дизайнер. Я нахожу суть бизнеса и упаковываю её в сайт. 5 лет в рекламе. Знаю, почему гость уходит с сайта, не забронировав.</p>
+                    <p>Под моим управлением — команда нейросетей. Скорость агентства, ответственность одного человека.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-label">Вопросы</div>
+            <h2>Коротко <em>о главном</em></h2>
+            <div class="faq-list">
+                <div>
+                    <button class="faq-q" onclick="this.nextElementSibling.classList.toggle('open')">Сколько времени занимает работа? <span>+</span></button>
+                    <div class="faq-a"><div class="faq-a-inner">Поиск смыслов — 3–5 дней. Сайт — 7–10 дней. Полный цикл: 2–3 недели.</div></div>
+                </div>
+                <div>
+                    <button class="faq-q" onclick="this.nextElementSibling.classList.toggle('open')">Что нужно от меня? <span>+</span></button>
+                    <div class="faq-a"><div class="faq-a-inner">Фотографии отеля, логотип и 30–40 минут на интервью. Без громоздких брифов.</div></div>
+                </div>
+                <div>
+                    <button class="faq-q" onclick="this.nextElementSibling.classList.toggle('open')">Я получу не шаблон? <span>+</span></button>
+                    <div class="faq-a"><div class="faq-a-inner">Да. Каждый сайт строится из найденной сути конкретного отеля. Это ваш характер, упакованный в цифровой актив.</div></div>
+                </div>
+                <div>
+                    <button class="faq-q" onclick="this.nextElementSibling.classList.toggle('open')">Как оплата? <span>+</span></button>
+                    <div class="faq-a"><div class="faq-a-inner">50% перед стартом, 50% после сдачи. По договору или счёту.</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="section-label">Контакты</div>
+            <h2>Найдём смыслы<br><em>вашего отеля</em></h2>
+            <div class="contact-box">
+                <p style="color:var(--muted);margin-bottom:1.5rem;">Напишите — задам 3 вопроса, которые помогут понять душу вашего места. Отвечаю лично.</p>
+                <div class="contact-line">💬 Telegram: <a href="https://t.me/+79235703335">+7 923 570-33-35</a></div>
+                <div class="contact-line">📞 <a href="tel:+79235703335">+7 923 570-33-35</a></div>
+                <a href="https://t.me/+79235703335" class="btn-primary" style="margin-top:1.5rem;">Написать в Telegram →</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="brand">МСС — Маркетинговые Сайты со Смыслом</div>
+        <p>Юлия, основатель | +7 923 570-33-35</p>
+    </footer>
+
+    <div class="sticky-cta">
+        <a href="#contact">Найти смыслы отеля →</a>
+    </div>
+
+</body>
+</html>
